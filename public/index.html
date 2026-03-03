@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce - Tienda Online</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-shop"></i> E-Commerce
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#catalogo">Catálogo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#carrito">
+                            <i class="bi bi-cart3"></i> Carrito 
+                            <span class="badge bg-danger" id="badge-carrito">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" id="nav-login">
+                        <button class="btn btn-outline-light btn-sm" onclick="mostrarModal('login')">
+                            <i class="bi bi-person-circle"></i> Iniciar Sesión
+                        </button>
+                    </li>
+                    <li class="nav-item d-none" id="nav-usuario">
+                        <span class="navbar-text text-light me-3">
+                            <i class="bi bi-person-check-fill"></i> <span id="nombre-usuario"></span>
+                        </span>
+                        <button class="btn btn-outline-warning btn-sm" onclick="cerrarSesion()">
+                            <i class="bi bi-box-arrow-right"></i> Salir
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero bg-primary text-white text-center py-5">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Bienvenido a Nuestra Tienda</h1>
+            <p class="lead">Encuentra los mejores productos con ofertas increíbles</p>
+            <p class="text-warning fw-bold">
+                <i class="bi bi-tag-fill"></i> ¡Usa el código <span class="badge bg-warning text-dark">DESC15</span> para obtener 15% de descuento!
+            </p>
+        </div>
+    </section>
+
+    <!-- Catálogo de Productos -->
+    <section id="catalogo" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-4">
+                <i class="bi bi-bag-fill"></i> Nuestro Catálogo
+            </h2>
+            <div class="row g-4" id="productos-catalogo">
+                <!-- Los productos se cargarán dinámicamente desde JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Carrito de Compras -->
+    <section id="carrito" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-4">
+                <i class="bi bi-cart-check-fill"></i> Carrito de Compras
+            </h2>
+            
+            <!-- Tabla del Carrito -->
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Precio</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="carrito-tbody">
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted">
+                                        El carrito está vacío
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Código de Descuento -->
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="input-descuento" 
+                                       placeholder="Código de descuento (Ej: DESC15)">
+                                <button class="btn btn-success" onclick="aplicarCodigoDescuento()">
+                                    <i class="bi bi-percent"></i> Aplicar
+                                </button>
+                            </div>
+                            <small id="mensaje-descuento" class="text-muted"></small>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <h4>Subtotal: <span id="subtotal">$0</span></h4>
+                            <h4 class="text-success">Total: <span id="total">$0</span></h4>
+                            <button class="btn btn-primary btn-lg mt-2" onclick="finalizarCompra()">
+                                <i class="bi bi-credit-card"></i> Finalizar Compra
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0">
+                &copy; 2026 E-Commerce - Módulo 3 Portafolio | 
+                Desarrollado con <i class="bi bi-heart-fill text-danger"></i> y Bootstrap 5
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modal de Autenticación -->
+    <div class="modal fade" id="modalAuth" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title" id="modal-titulo">
+                        <i class="bi bi-person-circle"></i> Iniciar Sesión
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="form-auth" onsubmit="return false;">
+                        <div class="mb-3">
+                            <label for="input-usuario" class="form-label">
+                                <i class="bi bi-person"></i> Usuario
+                            </label>
+                            <input type="text" class="form-control" id="input-usuario" 
+                                   placeholder="Ingresa tu nombre de usuario" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="input-password" class="form-label">
+                                <i class="bi bi-lock"></i> Contraseña
+                            </label>
+                            <input type="password" class="form-control" id="input-password" 
+                                   placeholder="Ingresa tu contraseña" required>
+                        </div>
+                        <div id="mensaje-error" class="alert alert-danger d-none" role="alert">
+                            <i class="bi bi-exclamation-triangle"></i> Credenciales inválidas
+                        </div>
+                        <div id="mensaje-exito" class="alert alert-success d-none" role="alert">
+                            <i class="bi bi-check-circle"></i> Sesión iniciada correctamente!
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="procesarLogin()">
+                        <i class="bi bi-box-arrow-in-right"></i> Ingresar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- App JavaScript -->
+    <script src="./js/app.js"></script>
+</body>
+</html>

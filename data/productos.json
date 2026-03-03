@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "nombre": "Zapatillas Deportivas",
+    "precio": 25990,
+    "stock": 10,
+    "descripcion": "Zapatillas cómodas para running y entrenamiento",
+    "imagen": "./assets/img/zapatillas.jpg"
+  },
+  {
+    "id": 2,
+    "nombre": "Jeans Classic",
+    "precio": 12990,
+    "stock": 14,
+    "descripcion": "Jeans de corte clásico, disponible en varios colores",
+    "imagen": "./assets/img/jeans.jpg"
+  },
+  {
+    "id": 3,
+    "nombre": "Polera Premium",
+    "precio": 9990,
+    "stock": 20,
+    "descripcion": "Polera de algodón 100%, diseño moderno",
+    "imagen": "./assets/img/polera.webp"
+  },
+  {
+    "id": 4,
+    "nombre": "Chaqueta Outdoor",
+    "precio": 35990,
+    "stock": 5,
+    "descripcion": "Chaqueta resistente al agua, ideal para aventuras",
+    "imagen": "./assets/img/chaqueta.webp"
+  },
+  {
+    "id": 5,
+    "nombre": "Gorro Invierno",
+    "precio": 5990,
+    "stock": 25,
+    "descripcion": "Gorro tejido para protegerte del frío",
+    "imagen": "./assets/img/gorro.webp"
+  },
+  {
+    "id": 6,
+    "nombre": "Mochila Urbana",
+    "precio": 18990,
+    "stock": 8,
+    "descripcion": "Mochila espaciosa con compartimento para laptop",
+    "imagen": "./assets/img/mochila.jpg"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "199c3022-7ec5-483b-943c-c960f50aeb6d",
+    "fecha": "2026-03-03T04:12:13.286Z",
+    "usuario": "laura",
+    "productos": [
+      {
+        "id": 2,
+        "nombre": "Jeans Classic",
+        "precio": 12990,
+        "stock": 15,
+        "descripcion": "Jeans de corte clásico, disponible en varios colores",
+        "imagen": "./assets/img/jeans.jpg"
+      }
+    ],
+    "total": 12990
+  }
+]
